@@ -25,30 +25,41 @@ int findMin(List<int> grades) {
   return min;
 }
 
-int countGrades(List<int> grades, int target) {
-  int count = 0;
-  for (var grade in grades) {
-    if (grade == target) count++;
-  }
-  return count;
+String getStatus(double avg) {
+  if (avg >= 4.5) return 'Отлично';
+  if (avg >= 3.5) return 'Хорошо';
+  return 'Удовлетворительно';
 }
 
 void main() {
-  List<int> grades = [5, 4, 3, 5, 4, 5, 2, 4];
+  print('Анализатор оценок');
   
-  print('Все оценки: $grades');
-  print('Средний балл: ${average(grades).toStringAsFixed(2)}');
-  print('Максимальная оценка: ${findMax(grades)}');
-  print('Минимальная оценка: ${findMin(grades)}');
-  print('Количество пятёрок: ${countGrades(grades, 5)}');
-  print('Количество двоек: ${countGrades(grades, 2)}');
+  List<String> names = ['Артём Иванов', 'Мария Петрова', 'Иван Сидоров'];
+  List<List<int>> allGrades = [
+    [5, 4, 5, 3, 4, 5],
+    [4, 4, 5, 5, 4, 5],
+    [3, 3, 4, 2, 3, 4]
+  ];
 
-  double avg = average(grades);
-  if (avg >= 4.5) {
-    print('Статус: Отличник');
-  } else if (avg >= 3.5) {
-    print('Статус: Хорошист');
-  } else {
-    print('Статус: Есть над чем поработать');
+  int excellentCount = 0;
+
+  for (int i = 0; i < names.length; i++) {
+    print('\n ${names[i]}');
+    print('Оценки: ${allGrades[i]}');
+    
+    double avg = average(allGrades[i]);
+    print('Среднее: ${avg.toStringAsFixed(2)}');
+    print('Макс: ${findMax(allGrades[i])}, Мин: ${findMin(allGrades[i])}');
+    
+    String status = getStatus(avg);
+    print('Итог: $status');
+    
+    if (status == 'Отлично') {
+      excellentCount++;
+    }
   }
+
+  print('\nОбщая статистика');
+  print('Всего студентов: ${names.length}');
+  print('Отличников: $excellentCount из ${names.length}');
 }
