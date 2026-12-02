@@ -1,88 +1,54 @@
-String greet(String name) {
-  return 'Привет, $name!';
-}
-
-String greetArrow(String name) => 'Привет, $name!';
-int square(int x) => x * x;
-double half(double x) => x / 2;
-
-void describePet({required String name, String species = 'кот', int age = 0}) {
-  print('$name - $species, возраст $age');
-}
-
-String repeat(String text, [int times = 2]) {
-  String result = '';
-  for (int i = 0; i < times; i++) {
-    result += text;
+double average(List<int> grades) {
+  if (grades.isEmpty) return 0;
+  int sum = 0;
+  for (var grade in grades) {
+    sum += grade;
   }
-  return result;
+  return sum / grades.length;
+}
+
+int findMax(List<int> grades) {
+  if (grades.isEmpty) return 0;
+  int max = grades[0];
+  for (var grade in grades) {
+    if (grade > max) max = grade;
+  }
+  return max;
+}
+
+int findMin(List<int> grades) {
+  if (grades.isEmpty) return 0;
+  int min = grades[0];
+  for (var grade in grades) {
+    if (grade < min) min = grade;
+  }
+  return min;
+}
+
+int countGrades(List<int> grades, int target) {
+  int count = 0;
+  for (var grade in grades) {
+    if (grade == target) count++;
+  }
+  return count;
 }
 
 void main() {
-  print(greet('Артём'));
-  print(greet('Мария'));
+  List<int> grades = [5, 4, 3, 5, 4, 5, 2, 4];
   
-  print(greetArrow('Иван'));
-  print(square(5));
-  print(half(10));
+  print('Все оценки: $grades');
+  print('Средний балл: ${average(grades).toStringAsFixed(2)}');
+  print('Максимальная оценка: ${findMax(grades)}');
+  print('Минимальная оценка: ${findMin(grades)}');
+  print('Количество пятёрок: ${countGrades(grades, 5)}');
+  print('Количество двоек: ${countGrades(grades, 2)}');
 
-  describePet(name: 'Барсик', age: 3);
-  describePet(name: 'Шарик', species: 'пёс');
-  
-  print(repeat('xa'));
-  print(repeat('xa', 3));
-
-  List<int> numbers = [3, 1, 4, 1, 5, 9];
-  numbers.sort((a, b) => b - a);
-  print(numbers);
-
-  List<String> names = ['Артём', 'Мария', 'Иван'];
-  
-  List<String> upper = names.map((name) => name.toUpperCase()).toList();
-  print(upper);
-  
-  List<String> longNames = names.where((name) => name.length > 4).toList();
-  print(longNames);
-
-  int score2 = 85;
-  String grade;
-  if (score2 >= 90) {
-    grade = 'A';
-  } else if (score2 >= 75) {
-    grade = 'B';
+  double avg = average(grades);
+  if (avg >= 4.5) {
+    print('Статус: Отличник');
+  } else if (avg >= 3.5) {
+    print('Статус: Хорошист');
   } else {
-    grade = 'C';
-  }
-  print(grade);
-
-  String result = score2 >= 60 ? 'Сдал' : 'Не сдал';
-  print(result);
-
-  for (int i = 0; i < 5; i++) {
-    print(i);
-  }
-
-  List<String> fruits3 = ['яблоко', 'банан', 'груша'];
-  for (var fruit in fruits3) {
-    print(fruit);
-  }
-
-  int n = 0;
-  while (n < 3) {
-    print(n);
-    n++;
-  }
-
-  String day = 'Пн';
-  switch (day) {
-    case 'Сб':
-    case 'Вс':
-      print('Выходной');
-      break;
-    case 'Пн':
-      print('Начало недели');
-      break;
-    default:
-      print('Рабочий день');
+    print('Статус: Есть над чем поработать');
   }
 }
